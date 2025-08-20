@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<configuration>
+  <!-- 使用 Hadoop S3A 文件系统 -->
+  <property>
+    <name>fs.s3a.impl</name>
+    <value>org.apache.hadoop.fs.s3a.S3AFileSystem</value>
+  </property>
+
+  <!-- 基础凭证与端点（根据你的 rustfs 实际地址调整） -->
+  <property>
+    <name>fs.s3a.endpoint</name>
+    <value>http://localhost:9000</value>
+  </property>
+  <property>
+    <name>fs.s3a.access.key</name>
+    <value>r3VbouJiSwntARvIa8Pk</value>
+  </property>
+  <property>
+    <name>fs.s3a.secret.key</name>
+    <value>wGDsAPM3uan4FciLCZr0W6NpdztjJlHIQBqXb27E</value>
+  </property>
+  <property>
+    <name>fs.s3a.path.style.access</name>
+    <value>true</value>
+  </property>
+  <property>
+    <name>fs.s3a.connection.ssl.enabled</name>
+    <value>false</value>
+  </property>
+  <property>
+    <name>fs.s3a.aws.credentials.provider</name>
+    <value>org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider</value>
+  </property>
+
+  <!-- 针对 test 桶的覆盖（建议与 application.properties 的 s3.bucket 保持一致） -->
+  <property>
+    <name>fs.s3a.bucket.test.endpoint</name>
+    <value>http://localhost:9000</value>
+  </property>
+  <property>
+    <name>fs.s3a.bucket.test.access.key</name>
+    <value>r3VbouJiSwntARvIa8Pk</value>
+  </property>
+  <property>
+    <name>fs.s3a.bucket.test.secret.key</name>
+    <value>wGDsAPM3uan4FciLCZr0W6NpdztjJlHIQBqXb27E</value>
+  </property>
+  <property>
+    <name>fs.s3a.bucket.test.path.style.access</name>
+    <value>true</value>
+  </property>
+  <property>
+    <name>fs.s3a.bucket.test.connection.ssl.enabled</name>
+    <value>false</value>
+  </property>
+
+  <!-- 可选：禁用实现缓存，避免运行时替换实现不生效 -->
+  <property>
+    <name>fs.s3a.impl.disable.cache</name>
+    <value>true</value>
+  </property>
+</configuration>
+
+
